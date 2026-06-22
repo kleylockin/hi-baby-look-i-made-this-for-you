@@ -7,148 +7,117 @@
 <title>For My Baby 💖</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
 }
 
-body {
-    height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-family: 'Poppins', sans-serif;
-    overflow: hidden;
-
-    /* Aesthetic Pink Background */
-    background: linear-gradient(
-        135deg,
-        #ffd1dc,
-        #ffc0cb,
-        #ffb6c1,
-        #ffe4e1
-    );
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ffd1dc,#ffc0cb,#ffb6c1,#ffe4e1);
+    overflow:hidden;
 }
 
-.container {
-    text-align: center;
-    background: rgba(255,255,255,0.3);
-    backdrop-filter: blur(15px);
-    padding: 40px;
-    border-radius: 25px;
-    box-shadow: 0 8px 30px rgba(255,105,180,0.2);
-    width: 500px;
+.container{
+    width:90%;
+    max-width:350px;
+    text-align:center;
+    background:rgba(255,255,255,0.35);
+    backdrop-filter:blur(10px);
+    padding:30px;
+    border-radius:25px;
+    box-shadow:0 8px 20px rgba(255,105,180,0.2);
 }
 
-h1 {
-    color: #ff4d88;
-    margin-bottom: 25px;
-    font-size: 2rem;
+h1{
+    color:#ff4d88;
+    margin-bottom:25px;
+    font-size:1.8rem;
 }
 
-.buttons {
-    display: flex;
-    justify-content: center;
-    gap: 20px;
+.buttons{
+    display:flex;
+    justify-content:center;
+    gap:15px;
 }
 
-button {
-    border: none;
-    padding: 12px 30px;
-    font-size: 18px;
-    border-radius: 30px;
-    cursor: pointer;
-    transition: 0.3s;
+button{
+    border:none;
+    border-radius:25px;
+    padding:12px 25px;
+    font-size:16px;
+    cursor:pointer;
 }
 
-#yesBtn {
-    background: #ff4d88;
-    color: white;
+#yesBtn{
+    background:#ff4d88;
+    color:white;
 }
 
-#yesBtn:hover {
-    transform: scale(1.1);
+#noBtn{
+    background:#ff9eb5;
+    color:white;
 }
 
-#noBtn {
-    background: #ff9eb5;
-    color: white;
-    position: fixed;
-    left: 58%;
-    top: 55%;
-}
-
-.message {
-    color: #ff4d88;
-    font-size: 24px;
-    font-weight: bold;
+.result{
+    color:#ff4d88;
+    text-align:center;
+    padding:30px;
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
-    <h1>Sorry baby bati na tayooo? </h1>
+<div class="container" id="mainBox">
+    <h1>Sorry baby bati na tayooo? 🥺💖</h1>
 
     <div class="buttons">
-        <button id="yesBtn">Yes </button>
+        <button id="yesBtn">Yes 💕</button>
+        <button id="noBtn">No 😒</button>
     </div>
 </div>
-
-<button id="noBtn">No </button>
 
 <script>
 const noBtn = document.getElementById("noBtn");
 const yesBtn = document.getElementById("yesBtn");
 
-function moveButton() {
+// No button moves ONLY when clicked/tapped
+noBtn.addEventListener("click", function(e){
+
+    e.preventDefault();
+
+    noBtn.style.position = "fixed";
+
     const maxX = window.innerWidth - noBtn.offsetWidth;
     const maxY = window.innerHeight - noBtn.offsetHeight;
 
-    const randomX = Math.floor(Math.random() * maxX);
-    const randomY = Math.floor(Math.random() * maxY);
+    const randomX = Math.random() * maxX;
+    const randomY = Math.random() * maxY;
 
     noBtn.style.left = randomX + "px";
     noBtn.style.top = randomY + "px";
-}
-
-// Runs away when mouse gets close
-noBtn.addEventListener("mouseenter", moveButton);
-
-// Extra protection if clicked
-noBtn.addEventListener("click", (e) => {
-    e.preventDefault();
-    moveButton();
 });
 
-yesBtn.addEventListener("click", () => {
-    document.body.innerHTML = `
-        <div style="
-            height:100vh;
-            display:flex;
-            justify-content:center;
-            align-items:center;
-            flex-direction:column;
-            background:linear-gradient(135deg,#ffd1dc,#ffc0cb,#ffb6c1,#ffe4e1);
-            text-align:center;
-            font-family:Poppins,sans-serif;
-        ">
-            <h1 style="color:#ff4d88;font-size:3rem;">
-                Yeyyy mwaaa 
-            </h1>
+// Yes button
+yesBtn.addEventListener("click", function(){
 
-            <p style="
-                color:#ff4d88;
-                font-size:24px;
-                margin-top:20px;
-            ">
-                Eat tayo later <br><br>
-                Treat ko after ng class mo hehe :))
-            </p>
-        </div>
+    document.body.innerHTML = `
+    <div class="result">
+        <h1>Yeyyy mwaaa 💖</h1>
+        <br>
+        <p style="font-size:22px;">
+            Eat tayo later 🍜💕<br><br>
+            Treat ko after ng class mo hehe :))
+        </p>
+    </div>
     `;
+
 });
 </script>
 
